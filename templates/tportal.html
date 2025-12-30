@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title id="title">Teacher Portal</title>
+    <link rel="stylesheet" href="../static/tportal.css">
+</head>
+<body>
+    <div class="main">
+        <div class="nav">
+            <div id="inside-nav">
+                <div id="greet">
+                    Hi,@ <span id="getusername"></span>
+                </div>
+                <div class="links">
+                    <ul>
+                        <li id="manageStudentBtn" onclick="showManageStudentPage()" >
+                            Manage Students
+                        </li>
+                        <li id="manageClasses" onclick="showManageClassPage()">Manage Classes</li>
+                        <li id="takeAttendanceBtn" onclick="showAttendancePage()">Take Attendance</li>
+                        <li id="editProfile" onclick="showEditProfilePage()">Edit Profile</li>
+                        <li id="logout" onclick="showLogoutPage()">Logout</li>
+                        <li id="delete"onclick="showAlert()">Delete Account</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <div class="content">
+            <div class="managestudents">
+                <div class="course-div">
+                    <p id="course-heading"></p>
+                    <div id="course-grid">
+                    </div>
+                </div><!--course-div ended-->
+                <div id="course-student">
+                    <div id="top-container">
+                        <div class="left">
+                            <h1>Course Details</h1>
+                            <div id="details">
+                                <span>Course:  </span>
+                                <span>Head Of Department: </span>
+                                <span>Subjects: </span>
+                                <span>Total Students: </span>
+                            </div>
+                        </div><!--left div ended-->
+                        
+                    </div><!--top container end-->
+                    <div class="students">
+                    </div><!--student list ended with editing option-->
+                </div> <!--course-student ended-->
+            </div><!--Managestudent div ended-->
+            <div class="classes">
+                <h1 class="heading"> Select Your Class</h1>
+                <div class="grid-box">
+                </div>
+            </div>
+            <div class="fillclassdetails">
+            </div>
+            <div class="editprofile">
+                <p>Edit Your Profile</p>
+                <div class="editsheet">
+                    <form id="editing-profile-form">
+                        <div id="edit">
+                            <label for="tname">Name</label>
+                            <input type="text" id="tname" placeholder="Sonu Pandey">
+                        </div>
+                        <div id="edit">
+                            <label for="uname">Username</label>
+                            <input type="text" id="tuname" placeholder="Sonu@1234">
+                        </div>
+                        <div id="edit">
+                            <label for="oldpassword">Password</label>
+                            <input type="text" id="oldpassword">
+                        </div>
+                        <div id="edit">
+                            <label for="newpassword">New Password</label>
+                            <input type="password" id="password">
+                        </div>
+                        <div id="edit">
+                            <label for="department">Department</label>
+                            <input type="text" id="department">
+                        </div>
+                        <button id="applyEdit">Apply</button>
+                    </form>
+                </div><!-- editsheet div ended-->
+            </div><!-- editprofile div ended-->
+            <div class="manageclass">
+                    <h1>Manage Your Class</h1>
+                    <br>
+                    <div id="add">
+                        <h2>Add Course</h2>
+                        <div class="add-box">
+                            <form id="addingclass" >
+                                <div id="addclass">
+                                    <label name="Course">Course</label>
+                                    <input type="text"  id="new-course" placeholder="PCAM">
+                                </div>
+                            <div id="addclass">
+                                <label name="semester">Semester</label>
+                            <input type="text" name="" id="new-semester" placeholder="4">
+                            </div>
+                            <div id="addclass">
+                                <label name="HOD">Head Of Department</label>
+                                <input type="text" id="new-hod" placeholder="N.K Tripathi">
+                            </div>
+                            <div id="addclass">
+                                <label name="subject">Number of Subjects</label>
+                                <input type="text" id="numberofsubject" placeholder="3">
+                            </div>
+                            <div  class="dynamicsubject"></div>
+                            <div id="save"> Add</div>
+                        </form>
+                        </div><!--add-box  div ended-->
+                    </div>
+                    <hr>
+                    <div id="remove">
+                        <h2>Remove Class</h2>
+                        <div class="box">
+                    </div><!--box div ended-->
+                    </div><!--remove div ended-->
+                    <hr>
+                    <div id="existing">
+                        <h2>Your Existing Course</h2>
+                        <div class="box existing-box" >
+                        </div><!--box div ended-->
+                    </div><!--existing div ended-->
+                    <hr>
+            </div><!--manageclass div ended-->
+        </div> <!--Content div ended-->
+    </div> <!--Main div ended-->
+    <script src="../static/tcontent.js"></script>
+</body>
+</html>

@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        .grid{
+            background: slateblue; 
+            height: 1fr     ;
+            display: grid;
+            grid-template-columns:200px auto;
+        
+            gap: 5px;
+            grid-template-areas:"navigation showing_area";
+        }
+        .nav{
+            background: dodgerblue;
+            grid-area: navigation;
+            
+         height: 100%;   
+         width:100vh;
+        
+        }
+        .area{
+            background: cyan;
+            grid-area: showing_area;
+            overflow-y: scroll;
+            height: 100vh;
+        }
+        .fill{
+            height: 20vh;
+            background: steelblue;
+            margin: 10px ;
+            padding: 40px;
+            font-size: 2rem;
+            color:whitesmoke;
+            font-family: neue montreal;
+        }
+        .nav ul {
+            padding: 40px;
+            list-style: none;
+            font-size: 28px;
+            font-family:poppins ;
+            
+        }
+    </style>
+</head>
+
+<body>
+<div class="grid">
+    <div class="nav">
+        <ul>
+            <li>list 1</li>
+            <li>list 2</li>
+            <li>list 3</li>
+            <li>list 4</li>
+            <li>list 5</li>
+        </ul>
+        <button id="submit">Next Data</button>
+    </div>
+    <div class="area">
+        <!-- <div class="fill"></div> -->
+    </div>
+</div>
+<script>
+    const obj=[
+        {'name':"RAJU",'age':30,'salary':30000},    
+        {'name':"RAMESH",'age':20,'salary':40000},    
+        {'name':"RAM",'age':33,'salary':50000},    
+        {'name':"RAM",'age':33,'salary':50000},    
+        {'name':"RAM",'age':33,'salary':50000},    
+        {'name':"RAJULLA",'age':34,'salary':20000},    
+        {'name':"RAJNI",'age':10,'salary':10000},    
+        {'name':"RAJESH",'age':16,'salary':3000},    
+    ]
+    
+    const fill=document.querySelector(".area")
+    const next=document.getElementById("submit")
+    obj.forEach(data=>{
+    let newfill=document.createElement("div")
+    newfill.classList.add("fill")
+    newfill.innerText=`Name: ${data.name} Age: ${data.age} Salary:${data.salary}`
+    fill.append(newfill)
+    })
+</script>
+</body>
+
+</html>

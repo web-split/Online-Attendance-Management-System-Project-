@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Unauthorized</title>
+  <style>
+    body {
+      background: black;
+      color: red;
+      font-family: 'Courier New', Courier, monospace;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      font-size: 2rem;
+    }
+  </style>
+</head>
+<body>
+  <div id="typed"></div>
+  <script>
+    const msg = "❌ Unauthorized Access Detected...";
+    let i = 0;
+    const type = () => {
+      if (i < msg.length) {
+        document.getElementById("typed").innerHTML += msg.charAt(i);
+        i++;
+        setTimeout(type, 100);
+      }
+    };
+    type();
+  </script>
+</body>
+</html>

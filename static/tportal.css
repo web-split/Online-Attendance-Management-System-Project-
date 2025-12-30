@@ -1,0 +1,605 @@
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', sans-serif;
+        }
+        body {
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            overflow: hidden;
+            color: #E0E0E0;
+        }
+        .content::-webkit-scrollbar {
+            width: 9px;
+        }
+        .content::-webkit-scrollbar-track {
+            background: maroon;
+        }
+        .content::-webkit-scrollbar-thumb {
+            background-color: rgb(255, 99, 56);
+            border-radius: 10px;
+        }
+        .main {
+            display: grid;
+            grid-template-columns: 15vw auto;
+            grid-template-rows: 100vh;
+            grid-template-areas: "nav content";
+            width: 100%;
+            height: 100%;
+        }
+        .nav {
+            grid-area: nav;
+            background: #1E1E1E;
+            color: #E0E0E0;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: start;
+            box-shadow: 5px 0 10px rgba(0, 0, 0, 0.5);
+        }
+        #greet {
+            font-size: 22px;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+        #greet span {
+            color: #FF6B6B;
+        }
+        .links ul {
+            list-style: none;
+            padding: 0;
+        }
+        .links ul li {
+            padding: 10px;
+            margin: 10px 0;
+            background: #292929;
+            border-radius: 6px;
+            text-align: center;
+            cursor: pointer;
+            font-weight: 500;
+            transition: 500ms;
+        }
+        .links ul li:hover {
+            background: #FF6B6B;
+            color: #121212;
+            scale: 1.08;
+        }
+        .content {
+            grid-area: content;
+            background: #181818;
+            padding: 5px;
+            overflow-y: auto;
+            color: #E0E0E0;
+        }
+        .heading {
+            font-size: 24px;
+            margin-bottom: 15px;
+            color: #FF6B6B;
+        }
+        .grid-box {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 15px;
+        }
+        .classCard {
+            background: #252525;
+            color: #E0E0E0;
+            padding: 16px;
+            border-radius: 8px;
+            transition: 0.3s;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+            font-size: 14px;
+        }
+        .classCard:hover {
+            transform: scale(1.03);
+            box-shadow: 0 4px 12px rgba(255, 107, 107, 0.4);
+        }
+        .selected {
+            background: #E0E0E0;
+            color: #252525;
+            padding: 6px;
+            text-align: center;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: 0.3s;
+            margin-top: 8px;
+            font-weight: 500;
+        }
+        .selected:hover {
+            background: #FF6B6B;
+            color: #121212;
+        }
+        .managestudents {
+            background: #303030;
+            color:#281119;
+            font-family: 'Inter', sans-serif;
+            padding: 4px 10px;
+            border-radius: 8px;
+        }
+        .managestudents .course-div #course-heading {
+            font-size: 30px;
+            color: black;
+            margin: 4px;
+            font-weight: 600;
+        }
+        @media (max-width: 1024px) {
+            .main {
+                grid-template-columns: 17vw auto;
+            }
+        }
+        @media (max-width: 768px) {
+            .main {
+                grid-template-columns: 1fr;
+                grid-template-rows: auto auto;
+                grid-template-areas: "nav" "content";
+            }
+            .nav {
+                height: auto;
+                text-align: center;
+            }
+            .grid-box {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        @media (max-width: 480px) {
+            .grid-box {
+                grid-template-columns: 1fr;
+            }
+        }
+        #class-details {
+            background: #000;
+            padding: 20px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-radius: 8px;
+        }
+        #sheet {
+            margin-top: 10px;
+            background: #bac;
+            display: grid;
+            grid-template-rows: repeat(auto, 1fr);
+            padding: 5px 10px;
+            justify-items: center;
+            gap: 10px;
+            border-radius: 6px;
+        }
+        .student-row {
+            transition-duration: 0.5s;
+            justify-content: center;
+            align-items: center;
+            border-radius: 8px;
+            padding: 0 4px;
+        }
+        .student-row:hover {
+            box-shadow: 0 4px 3px grey;
+            background: rgb(232, 225, 239);
+        }
+        #sheet div {
+            color: black;
+            width: 100%;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+        }
+        #sheet div #actionbtns {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        #present,
+        #absent,
+        #late {
+            width: 35px;
+            height: 35px;
+            border-style: dashed;
+            border-color: black;
+            border-radius: 50%;
+            margin: 20px 40px;
+            border-width: 2px;
+            text-align: center;
+            color: whitesmoke;
+            font-weight: 900;
+            font-size: 20px;
+        }
+        #absent:hover,
+        #present:hover,
+        #late:hover {
+            border-color: whitesmoke;
+        }
+        #absent:hover {
+            box-shadow: 0 0 30px 8px red;
+            background-color: rgba(255, 0, 0, 0.402);
+        }
+        #late:hover {
+            box-shadow: 0 0 30px 8px purple;
+            background-color: rgb(128, 0, 128, 0.402);
+        }
+        #present:hover {
+            box-shadow: 0 0 30px 8px lime;
+            background-color: rgb(0, 255, 0, 0.402);
+        }
+        #submitall,
+        #back {
+            background: #000;
+            width: max-content;
+            padding: 15px;
+            font-size: 20px;
+            margin: 20px 0;
+            border-radius: 6px;
+            transition: 500ms;
+            display: inline-block;
+        }
+        #submitall:hover,
+        #back:hover {
+            transition: 30ms;
+            background: #ff202b;
+            color: whitesmoke;
+            cursor: pointer;
+        }
+        #back:hover {
+            background: maroon;
+            color: white;
+        }
+        .submitted {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0);
+            background: rgba(255, 51, 0, 0.2);
+            border: 2px solid rgba(255, 51, 0, 0.6);
+            backdrop-filter: blur(25px);
+            color: #ff3300;
+            padding: 2rem 3rem;
+            border-radius: 20px;
+            font-size: 1.8rem;
+            text-align: center;
+            font-family: 'Poppins', sans-serif;
+            box-shadow: 0 0 30px rgba(255, 51, 0, 0.3);
+            animation: showmsg 3s ease-in-out forwards;
+        }
+        @keyframes showmsg {
+            0% {
+                opacity: 0;
+                transform: translate(-50%, -50%) scale(0);
+            }
+            20% {
+                opacity: 1;
+                transform: translate(-50%, -50%) scale(1.1);
+            }
+            40% {
+                transform: translate(-50%, -50%) scale(1);
+            }
+            90% {
+                opacity: 1;
+                transform: translate(-50%, -50%) scale(1);
+            }
+            100% {
+                opacity: 0;
+                transform: translate(-50%, -50%) scale(0);
+            }
+        }
+        .editprofile {
+            height: 100%;
+            background: #000;
+            padding: 2px;
+            border: 2px solid rgb(45, 45, 45);
+            border-radius: 5px;
+        }
+        .editprofile p {
+            font-size: 2rem;
+            color: #ff202b;
+            margin-top: 1rem;
+            margin-left: 1rem;
+            margin-bottom: 2rem;
+            text-shadow: 2px 6px 7px red;
+        }
+        #edit {
+            font-size: 24px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            padding: 4px 20px;
+            margin: 10px 0;
+            font-family: montserrat;
+            font-weight: 600;
+        }
+        input {
+            all: unset;
+            width: max-content;
+            border-radius: 4px;
+            padding: 4px 10px;
+            color: white;
+            transition: 400ms;
+            cursor: pointer;
+            background: rgb(255, 62, 62);
+        }
+        input::placeholder {
+            color: #252525;
+        }
+        input:hover {
+            color: red;
+            background: rgb(210, 206, 206);
+            box-shadow: 0 0 10px;
+        }
+        #applyEdit {
+            padding: 10px 30px;
+            margin: 20px;
+            font-size: 20px;
+            font-family: montserrat;
+            font-weight: bolder;
+            color: white;
+            background: red;
+            transition: 500ms;
+            border-radius: 5px;
+            border: none;
+        }
+        #applyEdit:hover {
+            cursor: pointer;
+            color: black;
+            background: wheat;
+            box-shadow: 0 0 20px 10px;
+        }
+        .editsheet {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        #img {
+            background: red;
+            width: 50%;
+            height: 50vw;
+        }
+        .manageclass h1 {
+            color: crimson;
+        }
+        .manageclass h2 {
+            color: #FF6B6B;
+            margin: 10px 0;
+        }
+        .box {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 20px;
+            padding: 15px;
+        }
+        #class {
+            background: rgb(45, 45, 45);
+            color: rgb(172, 172, 172);
+            font-size: 20px;
+            border-radius: 10px;
+            padding: 15px;
+            transition: 300ms;
+            box-shadow: 0 0 6px black;
+            position: relative;
+        }
+        #class p {
+            padding: 2px 2px;
+        }
+        #class span {
+            color: whitesmoke;
+        }
+        #class:hover {
+            box-shadow: 0 0 0px 4px rgb(106, 106, 106);
+            scale: 1.02;
+            background: rgb(37, 36, 36);
+            cursor: grab;
+        }
+        #addclass {
+            margin: 10px;
+            padding: 10px;
+            display: grid;
+            font-size: 20px;
+            grid-template-columns: minmax(200px, 300px) auto;
+        }
+        #addclass label {
+            font-family: poppins;
+            font-weight: 600;
+        }
+        #save {
+            width: max-content;
+            border: none;
+            background: rgb(255, 0, 25);
+            padding: 10px 30px;
+            font-family: poppins;
+            font-weight: 900;
+            border-radius: 6px;
+            margin: 20px;
+            transition: 400ms;
+        }
+        #save:hover {
+            background: whitesmoke;
+            color: rgb(255, 0, 25);
+            box-shadow: 0 0 20px 5px;
+            cursor: pointer;
+            scale: 1.08;
+        }
+        #removebutton {
+            background: #000;
+            color: lime;
+            font-size: grespoika;
+            font-weight: 900;
+            width: 40px;
+            height: 40px;
+            text-align: center;
+            padding: 5px;
+            border-radius: 50%;
+            position: absolute;
+            top: -12px;
+            right: -4px;
+            transition: 500ms;
+        }
+        #removebutton:hover {
+            box-shadow: 0 0 0 5px lime;
+            cursor: pointer;
+        }
+        #add,
+        #remove,
+        #existing {
+            width: 100%;
+            height: 100%;
+        }
+        .manageclass h2 {
+            display: inline-block;
+            position: relative;
+            font-size: 24px;
+            cursor: pointer;
+        }
+        .manageclass h2::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            bottom: -5px;
+            width: 0;
+            height: 3px;
+            background-color: #ff0000;
+            transition: width 0.3s ease-in-out;
+        }
+        .manageclass h2:hover::after {
+            width: 100%;
+        }
+        .nocourse {
+            width: 100%;
+            height: 20vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 3rem;
+            font-family: poppins;
+            color: #464545;
+        }
+        .course-div {
+            background: rgb(230, 230, 250);
+            border-radius: 8px;
+        }
+        #course-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            place-content: center;
+            gap: 2px;
+        }
+        .course {
+            background: rgb(0, 71, 143);
+            width: auto;
+            color: white;
+            border-radius: 20px;
+            margin: 10px 14px;
+            padding: 0px 15px;
+            line-height: 3rem;
+            transition: 500ms;
+        }
+        .course:hover {
+            scale: 1.02;
+            box-shadow: 0 0 10px grey;
+            background: dodgerblue;
+        }
+        .course h1,
+        .course h3 {
+            font-family: poppins;
+            color: rgb(137, 225, 255);
+        }
+        .course:hover h1,
+        .course:hover h3:nth-last-child(2) {
+            transition: 0.3s;
+            color: rgb(22, 45, 72);
+        }
+        .course:hover h3 {
+            color: whitesmoke;
+            cursor: pointer;
+        }
+        #course-student {
+            background: rgb(146, 115, 195);
+            border-radius: 10px;
+        }
+        #top-container {
+            padding: 15px;
+            display: flex;
+            justify-content: space-between;
+            gap: 5px;
+        }
+        #details {
+            width: fit-content;
+            height: max-content;
+            color: rgb(22, 45, 72);
+            font-size: 20px;
+            border-radius: 8px;
+        }
+        #details span {
+            padding: 10px;
+            display: block;
+            margin: 10px 0;
+        }
+        .left,
+        .right {
+            width: 50%;
+            height: max-content;
+            padding: 10px;
+        }
+        #stat {
+            width: 100%;
+            height: 38vh;
+            border: 2px solid;
+            border-radius: 10px;
+        }
+        .students {
+            padding: 5px;
+        }
+        .fixBanner,
+        #slist {
+            width: 100%;
+            height: 60px;
+            background: black;
+            color: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 4px 10px;
+            border-radius: 7px;
+        }
+        .fixBanner h3 {
+            font-family: neue montreal;
+        }
+        .fixBanner {
+            padding: 0 20px;
+        }
+        #slist {
+            background: rgba(0, 0, 0, 0.393);
+            backdrop-filter: blur(5px);
+            margin: 4px 0;
+            transition: 0.6s;
+        }
+        #actioncontainer {
+            display: flex;
+            justify-content: space-around;
+            gap: 5px;
+        }
+        #actionEdit,
+        #actionRemove {
+            border: 2px solid;
+            padding: 4px 8px;
+            transition: 500ms;
+            font-size: 18px;
+            border-radius: 8px;
+            background: peru;
+        }
+        #actionEdit:hover {
+            color: black;
+            background: rgb(255, 1, 255);
+            cursor: pointer;
+            border-color: whitesmoke;
+            box-shadow: 4px 4px 6px;
+        }
+        #actionRemove:hover {
+            border-color: whitesmoke;
+            color: black;
+            background: red;
+            cursor: pointer;
+            box-shadow: 4px 4px 6px;
+        }
+        #slist:hover {
+            background: rgba(255, 255, 255, 0.467);
+            color: black;
+            scale: 1.001;
+            cursor: pointer;
+            box-shadow: 0 2px 4px;
+        }

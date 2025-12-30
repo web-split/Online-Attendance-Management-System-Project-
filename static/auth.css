@@ -1,0 +1,261 @@
+*{box-sizing:border-box;margin:0;padding:0;}
+html,body{width:100%;height:100%;}
+.main{
+    width: 100%;
+    height: 100%;
+    background: #1f4037; 
+background: -webkit-linear-gradient(to left, #99f2c8, #1f4037);  
+background: linear-gradient(to left, #99f2c8, #1f4037); 
+    position: relative;
+}
+.back a{
+    text-decoration: none;
+    font-family: neue montreal;
+    font-weight: 400;
+    font-size:3rem;
+    color: white;
+        width: 50px;
+        height: 50px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        border-radius: 50%;
+}
+.back{
+    position: absolute;
+    top:2rem;
+    left: 4rem;
+}
+.back svg:hover{
+transition-duration: 0.3s;
+    color:#28ac84;
+}
+.card{
+    width: 60%;
+    height: 80vh;
+    background:lavender;
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%,-50%);
+    border-radius: 20px;
+    box-shadow: 0 0 5px ;
+    display: flex;   
+    z-index: 10;
+}
+.hero{
+    width: 50%;
+    height: 100%;
+    background-size: contain;
+    position: relative;
+    left:0;   
+}
+.hero img{
+    width: 500px;
+    scale: 1.18;
+    position:absolute;
+    top: -2.8rem;
+    left: 0;
+}
+.login-form{
+    width: 50%;
+    height: 100%;
+    position: absolute;
+    right: 0;
+ padding: 10px;
+}
+.login-form h1{
+    color: #28ac84;
+    font-family: poppins;
+    text-align: center;
+    margin: 40px;
+}
+#fill{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+}
+#unm,#pswd{
+    width: 80px;
+    height: 80px;
+    color: rgb(6, 62, 92);
+}
+input{
+    all: unset;
+background: #ddeee9;
+    padding: 15px;
+    border-radius: 8px;
+    border: 2px solid #8DE1BA;
+    font-family: poppins;
+    font-size: 20px;
+    color:#1f4037;
+    font-weight: 500;
+}
+input:focus{
+    color: white;
+    transition-duration: 0.7s;
+    background: #8DE1BA;
+    border:2px solid #28ac84;
+}
+#loginbtn {
+    padding: 10px 15px;
+    color: #8DE1BA;
+    background: #1f4037;
+    border-radius: 8px;
+    border: none;
+    font-size: 20px;
+    font-weight: 700;
+    font-family: poppins;
+    transition-duration: 0.2s;
+    margin-left: 10rem;
+    margin-top:3rem;
+    margin-bottom: 20px;
+}
+#loginbtn:hover{
+    cursor: pointer;
+    color:#1f4037;
+    scale: 1.2;
+    background: #8DE1BA;
+}
+p{
+    font-size: 18px;
+    font-family: poppins;
+    font-weight: 400;
+position: absolute;
+bottom: 2%;
+left: 30%;
+}
+span{
+    font-weight: 600;
+    color: #1f4037;
+    text-decoration: underline;
+}
+span:hover{
+    text-shadow:4px 3px greenyellow;
+}
+#register
+{
+    width: 30px;
+    position: absolute;
+    bottom: 1%;
+    right: 5%;
+    transition-duration: 0.2s;
+}
+#register:hover{
+    color: #1f4037;
+    scale: 1.2;    
+}
+.r-card{
+    width: 60%;
+    height: 80vh;
+    background: whitesmoke;
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%,-50%);
+    z-index: 12; 
+    border-radius: 20px;
+    display: flex;
+    box-shadow: 0 0 10px;
+}
+.r-hero{
+    width: 40%;
+    position: relative;
+    height: 100%;
+    }
+.r-hero img{
+    position:absolute;
+    aspect-ratio: 4/9;
+    scale: 1.21;
+    top: -26px;
+left: -6rem;
+}
+.register-form{
+    width: 60%;
+    height: 100%;
+    position: relative;
+    padding: 10px;
+}
+.register-form h1{
+    color: #1f4037;
+    text-align: center;
+    font-family: poppins;
+    margin: 10px;
+}
+#r-fill{
+    font-family: poppins;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding:2px  20px;
+    font-weight: 600;
+    font-size: 18px;
+    color: #1f4037;
+}
+#r-fill input{
+    padding: 5px;
+}
+#registerbtn{
+    padding: 8px 10px;
+    font-size: 20px;
+    font-family: poppins;
+    font-weight: 800;
+    background: #1f4037;
+    color: #99f2c8;
+    border: none;
+    border-radius: 8px;
+    transition-duration: 400ms;
+    position: absolute;
+    left: 40%;
+    top: 70%;
+}
+#registerbtn:hover{
+    background: #99f2c8;
+    color: #1f4037;
+    cursor: pointer;
+}
+.r-card p{
+    position: absolute;
+    left: 10%;
+    font-size: 19px;
+}
+.r-card p span{
+    text-decoration: underline;
+}
+#login{
+width: 30px;
+position: absolute;
+bottom: 2%;
+left: 3%;
+transition-duration: 400ms;
+}
+#login svg{
+    transform: rotate(180deg);
+}
+#login:hover{
+color: #1f4037;
+scale: 1.2;
+}
+.main {
+    perspective: 1000px; 
+  }
+  .card, .r-card {
+    transition: transform 0.8s ease-in-out, opacity 0.8s ease-in-out;
+    backface-visibility: hidden; 
+    transform-style: preserve-3d; 
+  }
+  .r-card {
+    transform: translate(-50%, -50%) rotateY(180deg); 
+    opacity: 0;
+    z-index: 1;
+  }
+  .main.flipped .card {
+    transform: translate(-50%, -50%) rotateY(180deg);
+    opacity: 0;
+  }
+  .main.flipped .r-card {
+    transform: translate(-50%, -50%) rotateY(0deg);
+    opacity: 1;
+    z-index: 2;
+  }

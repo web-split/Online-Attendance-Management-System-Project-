@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teacher Authorisation</title>
+    <link rel="stylesheet" href="../static/auth.css">
+</head>
+<body>
+    <div class="main">
+        <div class="back">
+            <a href="{{url_for('index')}}" title="Home">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                    <path
+                        d="M12 2C17.52 2 22 6.48 22 12C22 17.52 17.52 22 12 22C6.48 22 2 17.52 2 12C2 6.48 6.48 2 12 2ZM12 20C16.42 20 20 16.42 20 12C20 7.58 16.42 4 12 4C7.58 4 4 7.58 4 12C4 16.42 7.58 20 12 20ZM12 11H16V13H12V16L8 12L12 8V11Z">
+                    </path>
+                </svg>
+            </a>
+        </div>
+        <div class="card " >
+            <div class="hero">
+                <img src="../static/imgs/toon-teacher.png" alt="">
+            </div>
+            <div class="login-form">
+                <h1>Login Now!</h1>
+                <form id="Tlogins">
+                    <div id="fill">
+                        <svg id="unm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                            <path
+                                d="M20 22H4V20C4 17.2386 6.23858 15 9 15H15C17.7614 15 20 17.2386 20 20V22ZM12 13C8.68629 13 6 10.3137 6 7C6 3.68629 8.68629 1 12 1C15.3137 1 18 3.68629 18 7C18 10.3137 15.3137 13 12 13Z">
+                            </path>
+                        </svg>
+                        <input type="text" id="tusername" placeholder="Teacher's handle">
+                    </div>
+                    <br>
+                    <div id="fill">
+                        <img id="pswd" src="../static/imgs/security.png" alt="">
+                        <input type="password" id="tlogpassword" placeholder="Enter security key">
+                    </div>
+                    <button id="loginbtn">- Login -</button>
+                </form>
+                <p>Haven't <span title="Click on arrow to register yourself!">Registered</span>
+                    Yet?</p>
+                <div id="register">
+                    <svg  xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                        <path
+                            d="M12 11V8L16 12L12 16V13H8V11H12ZM12 2C17.52 2 22 6.48 22 12C22 17.52 17.52 22 12 22C6.48 22 2 17.52 2 12C2 6.48 6.48 2 12 2ZM12 20C16.42 20 20 16.42 20 12C20 7.58 16.42 4 12 4C7.58 4 4 7.58 4 12C4 16.42 7.58 20 12 20Z">
+                        </path>
+                    </svg>
+                </div>
+            </div>
+        </div>
+        <div class="r-card" style="width: 72vw;">
+            <div class="register-form" style="width: 35vw;">
+                <h1>Register Now!</h1>
+                <form id="Tregisterpage">
+                    <div id="r-fill">
+                        <label for="NewName">Name</label>
+                        <input type="text" id="tname">
+                    </div>
+                    <div id="r-fill">
+                        <label for="NewUsername">Username</label>
+                        <input type="text" id="tuname" placeholder="Sonu Pandey">
+                    </div>
+                    <div id="r-fill">
+                        <label for="NewPassword">Password</label>
+                        <input type="password" id="tpassword">
+                    </div>
+                    <div id="r-fill">
+                        <label for="NewProfession">Department</label>
+                        <input type="text" id="tprofession" placeholder="Bsc. PCAM">
+                    </div>
+                    <div id="r-fill">
+                        <label for="NewSubjects">Subject</label>
+                        <input type="text" id="tsubject" placeholder="Expertise in ">
+                    </div>
+                    <button id="registerbtn">- Register Yourself -</button>
+                </form>
+            </div>
+            <div class="r-hero" >
+                <img src="../static/imgs/3dmaleteacher.png"  style="left:0" >
+            </div>
+            <p>Already a <span title="Try to login by clicking left circle button">User</span>?</p>
+            <div id="login">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                    <path
+                        d="M12 11V8L16 12L12 16V13H8V11H12ZM12 2C17.52 2 22 6.48 22 12C22 17.52 17.52 22 12 22C6.48 22 2 17.52 2 12C2 6.48 6.48 2 12 2ZM12 20C16.42 20 20 16.42 20 12C20 7.58 16.42 4 12 4C7.58 4 4 7.58 4 12C4 16.42 7.58 20 12 20Z">
+                    </path>
+                </svg>
+            </div>
+        </div>
+    </div>
+    <script src="../static/teacherauth.js"></script>
+    <script></script>
+</body>
+</html>

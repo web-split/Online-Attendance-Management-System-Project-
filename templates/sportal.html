@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title id="title"></title>
+    <link rel="stylesheet" href="../static/sportal.css">
+</head>
+<body>
+    <div class="main">
+        <div class="navbar">
+            <div id="greet">
+                Hi, @ <span id="name"> </span>
+            </div>
+            <div id="links">
+                <ul>
+                    <li id="dash" onclick="dashboard()"> Dashboard </li>
+                    <li id="edit" onclick="editprofile()"> Edit Profile </li>
+                    <li id="logout" onclick="logout()"> Log Out </li>
+                    <li id="delete" onclick="delprofile()"> Delete Profile </li>
+                </ul>
+            </div>
+        </div>
+        <div class="contentArea">
+            <div class="dashboard">
+                <div id="header">
+                </div>
+                    <div class="studentReport">
+                        <h1>Your Report</h1>
+                        <h2>
+                          <marquee behavior="" direction="left" scrollamount="10" id="courseSemesterInfo">
+                            Course: ... Semester: ...
+                          </marquee>
+                        </h2>
+                        <div id="reportContainer"></div>
+                      </div>
+            </div>
+            <div class="editprofile">
+                <div id="profilecard">
+                    <h1>Manage Your Profile</h1>
+                    <div>
+                        <form id="update">
+                            <label for="name">Name</label>
+                            <input type="text" name="name" id="updateName" placeholder="Raju">
+                            <label for="uname">Username</label>
+                            <input type="text" name="uname" id="updateUsername" placeholder="anmol@28">
+                            <label for="password">Current Password</label>
+                            <input type="text" name="currentpaswd" id="oldPassword" placeholder="Current Password">
+                            <label for="">New Password</label>
+                            <input type="password" name="newpaswd" id="updatePassword" placeholder="New Password">
+                            <label for="enrollment">Enrollment Number</label>
+                            <input type="text" name="enum" id="updateEnrollment" value="ECC2205">
+                            <button id="updatebtn">Save Changes</button>
+                        </form>
+                        <div id="avatar"></div>
+                    </div>
+                    <div id="enroll_in_course">
+                        <h1>Enroll In Course</h1><br><br>
+                        <form id="enroll-course">
+                            <label>Course</label>
+                            <select name="" id="updateCourse"></select>
+                            <button id="enroll">Enroll Now!</button>
+                        </form>
+                    </div>
+                </div>
+            </div> 
+            <div class="logout">
+                <h1>You are logging out soon!</h1>
+            </div>
+            <div class="delete">
+                <h1>Your profile is deleted Successfully!</h1>
+            </div>
+        </div>
+    </div>
+    <script src="../static/scontent.js"></script>
+    <script>
+        const selectCourse = document.getElementById("updateCourse");
+        async function getCourseList() {
+            try {
+                const response = await fetch("/teacher/api/get-course");
+                const data = await response.json();
+                if (data.length !== 0) {
+                    selectCourse.innerHTML = "";
+                    selectCourse.innerHTML = `<option disabled selected>Select your course</option>`;
+                    data.forEach(course => {
+                        selectCourse.innerHTML += `<option value="${course.id}">${course.course} Semester- ${course.semester}</option>`;
+                        UI.enrollBtn.disabled=false
+                        UI.enrollBtn.textContent = "Enroll Now!";
+                        UI.enrollBtn.style.cssText=""
+                    });
+            } else {
+                selectCourse.innerHTML = `<option disabled>No courses found</option>`;
+                }
+            } catch (error) {
+                console.error("Error fetching course list:", error);
+                selectCourse.innerHTML = `<option disabled>Error loading courses</option>`;
+            }
+        }
+        async function checkCourseList(){
+            try{
+                const response=await fetch("/student/api/check-enrolled")
+                const data=await response.json()
+                if(data.status==0){
+                alert("You Are Not Enrolled Yet!")
+                    getCourseList()
+                }
+                else
+                {
+                    alert("You are Already Enrolled in a Course")
+                   UI.enrollBtn.disabled = true;
+                 UI.enrollBtn.textContent = "Already Enrolled";
+                 UI.enrollBtn.style.cssText="background-color:black; color:whitesmoke;cursor:no-drop;"
+                 selectCourse.innerHTML = `<option disabled selected>${data.coursename} Semester- ${data.semester}</option>`;
+                }
+            }
+            catch(error){
+                console.error("Error fetching details about student already enrolled in course or not!")
+            }
+        }
+        document.addEventListener("DOMContentLoaded", function(){
+
+            checkCourseList()
+        })
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</body>
+</html>
